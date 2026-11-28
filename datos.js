@@ -172,7 +172,7 @@ const COMPETICIONES = [
           porteros: [] },
         { local: "CD Viva Sports",  visitante: "Entreculturas",   fecha: "2026-11-16", hora: "19:20", pista: "P.M. Secar de la Real (parquet)", gl: 6, gv: 1, nota: "Aplazado del 1/11" },
         { local: "Calvià",          visitante: "Ciutat d'Inca A", fecha: "2026-11-01", hora: "17:30", pista: "P.M. Galatzo (sintético)", gl: 4, gv: 11 },
-        { local: "Palmanova A",     visitante: "Sant Joan A",     fecha: "2026-11-03", hora: "19:15", pista: "Palmanova (pista exterior)", gl: null, gv: null, nota: "Suspendido" }
+        { local: "Palmanova A",     visitante: "Sant Joan A",     fecha: "2026-11-03", hora: "19:15", pista: "Palmanova (pista exterior)", gl: 4, gv: 6, nota: "Aplazado del 3/11" }
       ]},
       { j: 2, partidos: [
         { local: "Joves d'Inca A",  visitante: "Montesión",       fecha: "2026-11-07", hora: "11:00", pista: "Pab. Mun. Sa Creu (sintético)", gl: 2, gv: 2,
@@ -236,7 +236,7 @@ const COMPETICIONES = [
         { local: "CD Viva Sports",  visitante: "Sant Joan B",     fecha: "2026-11-21", hora: "10:30", pista: "P.M. Secar de la Real (parquet)", gl: 6, gv: 3 }
       ]},
       { j: 5, partidos: [
-        { local: "Palmanova A",     visitante: "Pont d'Inca B",   fecha: "2026-11-27", hora: "20:45", pista: "Palmanova (pista exterior)", gl: null, gv: null },
+        { local: "Palmanova A",     visitante: "Pont d'Inca B",   fecha: "2026-11-27", hora: "20:45", pista: "Palmanova (pista exterior)", gl: 5, gv: 8 },
         { local: "Montesión",       visitante: "Sant Joan B",     fecha: "2026-11-28", hora: "11:15", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: 5, gv: 2,
           descanso: "", estado: "",
           goles: [
@@ -251,11 +251,11 @@ const COMPETICIONES = [
           porteros: [{n:"Ángel", ge:2}, {n:"Santi", ge:0}] },
         { local: "Son Oliva B",     visitante: "Entreculturas",   fecha: "2026-11-28", hora: "18:00", pista: "Pab. Son Ferragut (goma)", gl: null, gv: null },
         { local: "Joves d'Inca A",  visitante: "Grupo Osa B",     fecha: "2026-11-28", hora: "18:15", pista: "Pab. Mun. Sa Creu (sintético)", gl: null, gv: null },
-        { local: "Sant Joan A",     visitante: "Ciutat d'Inca A", fecha: "2026-11-29", hora: "12:00", pista: "P.M. Son Juny (goma)", gl: null, gv: null },
+        { local: "Sant Joan A",     visitante: "Ciutat d'Inca A", fecha: "2026-11-28", hora: "16:30", pista: "P.M. Son Juny (goma)", gl: null, gv: null },
         { local: "Calvià",          visitante: "CD Viva Sports",  fecha: "2026-11-29", hora: "17:00", pista: "P.M. Galatzo (sintético)", gl: null, gv: null }
       ]},
       { j: 6, partidos: [
-        { local: "Ciutat d'Inca A", visitante: "Montesión", fecha: "2026-12-06", hora: "", pista: "", gl: null, gv: null,
+        { local: "Ciutat d'Inca A", visitante: "Montesión", fecha: "2026-12-05", hora: "13:00", pista: "Pol. La Salle Inca (sintético)", gl: null, gv: null,
           descanso: "", estado: "", goles: [], porteros: [] }
       ]},
       { j: 7, partidos: [
@@ -340,16 +340,20 @@ const INFORME = {
   rival: "Ciutat d'Inca A",
   goleadoresTitulo: "Su máximo goleador",
   goleadores: [
-    {d:"", n:"Raúl R.", g:8}
+    {d:21, n:"Raúl R.", g:8}
   ],
   notas: [
-    "Domingo 6 de diciembre en su pista; la FFIB aún no ha fijado la hora.",
+    "Sábado 5 de diciembre a las 13:00 en su pista, el Pol. La Salle Inca (sintético).",
+    "Esta tarde (sábado 28, 16:30) juegan en la pista del Sant Joan A, al que ganamos 2-13.",
     "Es uno de los dos líderes: ganó sus cuatro primeros partidos, con 21 goles a favor y 8 en contra.",
     "Ganó 4-11 en Calvià, 3-0 al Palmanova A, 3-4 en la pista del Son Oliva B y 3-1 al Joves d'Inca A, el equipo con el que empatamos 2-2.",
-    "Raúl R. es el máximo goleador de la liga, con 8 goles en esos cuatro partidos.",
+    "Raúl R. (21) es el máximo goleador de la liga, con 8 goles en esos cuatro partidos; marcó dos al Joves d'Inca A.",
     "En la fase de clasificación jugó en el grupo G con el Pont d'Inca A, el Alcúdia B y el Sant Joan B."
   ],
-  plantilla: []
+  plantilla: [
+    {d:55, n:"Xavi G."}, {d:5, n:"Lucía E."}, {d:7, n:"Xavi F."}, {d:14, n:"Tomás G."}, {d:21, n:"Raúl R."},
+    {d:1, n:"Juan Carlos E."}, {d:6, n:"Héctor B."}, {d:8, n:"Diego M."}, {d:9, n:"Andrés S."}, {d:10, n:"Rafel L."}
+  ]
 };
 
 
