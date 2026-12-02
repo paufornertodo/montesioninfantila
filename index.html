@@ -141,6 +141,27 @@ td.pts{font-family:var(--display);font-weight:800;font-size:1.2rem}
 .informe .resumen{margin-top:0}
 .informe ul{margin:12px 0 0;padding-left:18px;color:var(--gris);font-size:.92rem}
 .informe h4{margin:18px 0 8px;font-size:1rem}
+.informe .ult ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:400;font-size:.9rem;color:var(--tinta)}
+.informe .ult ul small{color:var(--gris)}
+.tramos{display:grid;grid-template-columns:64px repeat(4,1fr);gap:8px;align-items:end;font-variant-numeric:tabular-nums}
+.tramos .tr-h{font-size:.75rem;color:var(--gris);text-align:center}
+.tramos .tr-l{font-size:.85rem;font-weight:600;align-self:center;line-height:1.2}
+.tramos .tr-l small{display:block;font-weight:400;color:var(--gris);font-size:.75rem}
+.tramos .tr-c{display:flex;flex-direction:column;gap:4px;text-align:center}
+.tramos .tr-c b{font-family:var(--display);font-size:1.35rem;line-height:1}
+.tramos .tr-c small{font-size:.72rem;color:var(--gris)}
+.tramos .barra{height:7px;border-radius:4px;background:var(--azul-claro);overflow:hidden}
+.tramos .barra i{display:block;height:100%;border-radius:4px}
+.tramos .fav b{color:var(--azul)} .tramos .fav .barra i{background:var(--azul)}
+.tramos .con b{color:var(--rojo)} .tramos .con .barra i{background:var(--rojo)}
+.tr-nota{margin:10px 0 0;font-size:.8rem;color:var(--gris);line-height:1.4}
+.informe ol.res-lista{margin:0;padding-left:0;list-style:none;font-size:.92rem}
+.informe ol.res-lista li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--azul-claro)}
+.informe ol.res-lista li:last-child{border-bottom:0}
+.informe ol.res-lista .g{color:var(--azul);font-weight:700}
+.informe ol.res-lista .p{color:var(--rojo);font-weight:700}
+.informe ol.res-lista .e{color:var(--gris);font-weight:700}
+.informe ol.res-lista small{color:var(--gris);white-space:nowrap}
 
 /* Resto de grupos */
 .grupos{margin-top:28px}
@@ -375,7 +396,7 @@ document.title = `Montesión A · ${EQUIPO.categoria} · ${EQUIPO.temporada}`;
   const prox = nuestros.find(p => !jugado(p) && (p.local === k || p.visitante === k));
   const suyos = [];
   COMPETICIONES.forEach(c => c.jornadas.forEach(j => j.partidos.forEach(p => {
-    if ((p.local === k || p.visitante === k) && jugado(p)) suyos.push({...p, comp:c});
+    if ((p.local === k || p.visitante === k) && jugado(p)) suyos.push({...p, comp:c, j:j.j});
   })));
   suyos.sort((a,b) => (a.fecha+a.hora).localeCompare(b.fecha+b.hora));
   let g=0,e=0,pd=0,gf=0,gc=0;
@@ -389,10 +410,31 @@ document.title = `Montesión A · ${EQUIPO.categoria} · ${EQUIPO.temporada}`;
   if (u) {
     const a = u.local===k ? u.gl : u.gv, b = u.local===k ? u.gv : u.gl;
     const r = a>b ? "Ganó" : a<b ? "Perdió" : "Empató";
-    html += `<div class="ult">Último partido: ${esc(u.local)} ${u.gl}-${u.gv} ${esc(u.visitante)}<span>${r} · ${fechaLarga(u.fecha)} · ${u.local===k?"en casa":"fuera"}</span></div>`;
+    const ug = (INFORME.ultimoGoles||[]);
+    html += `<div class="ult">Último partido: ${esc(u.local)} ${u.gl}-${u.gv} ${esc(u.visitante)}<span>${r} · ${fechaLarga(u.fecha)} · ${u.local===k?"en casa":"fuera"}</span>${ug.length?`<ul>${ug.map(x=>`<li>${x.d!=null&&x.d!==""?`<b>${x.d}</b> `:""}${esc(x.n)}${x.g>1?` (${x.g})`:""}${x.min?` <small>${esc(x.min)}</small>`:""}</li>`).join("")}</ul>`:""}</div>`;
   }
   const t = [[suyos.length,"Jugados"],[g,"Ganados"],[e,"Empatados"],[pd,"Perdidos"],[`${gf}:${gc}`,"Goles"],[puesto,"Puesto"]];
   if (suyos.length) html += `<div class="resumen">${t.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("")}</div>`;
+  if (INFORME.tramos) {
+    const T = INFORME.tramos;
+    const tot = a => a.reduce((x,y)=>x+y,0);
+    const fila = (cls, nombre, arr) => {
+      const n = tot(arr) || 1, ps = arr.map(v => Math.round(100*v/n)), max = Math.max(...ps) || 1;
+      return `<span class="tr-l">${nombre}<small>${tot(arr)} goles</small></span>` + arr.map((v,i)=>`<div class="tr-c ${cls}">
+          <b>${ps[i]}%</b><span class="barra"><i style="width:${Math.round(100*ps[i]/max)}%"></i></span>
+          <small>${v} ${v===1?"gol":"goles"}</small></div>`).join("");
+    };
+    html += `<h4>Cuándo marcan y cuándo encajan</h4><div class="tramos"><span></span>${T.etiquetas.map(e=>`<span class="tr-h">${esc(e)}</span>`).join("")}
+      ${fila("fav","Mete",T.favor)}${fila("con","Recibe",T.contra)}</div>${T.nota?`<p class="tr-nota">${esc(T.nota)}</p>`:""}`;
+  }
+  if (suyos.length) {
+    const lista = suyos.slice().reverse().map(p => {
+      const a = p.local===k ? p.gl : p.gv, b = p.local===k ? p.gv : p.gl;
+      const c = a>b ? "g" : a<b ? "p" : "e";
+      return `<li><span>${esc(p.local)} <span class="${c}">${p.gl}-${p.gv}</span> ${esc(p.visitante)}</span><small>${esc(p.comp.nombre)}${p.j?` · J${p.j}`:""}</small></li>`;
+    }).join("");
+    html += `<h4>Todos sus resultados</h4><ol class="res-lista">${lista}</ol>`;
+  }
   if (INFORME.goleadores && INFORME.goleadores.length) {
     html += `<h4>${esc(INFORME.goleadoresTitulo||"Goleadores")}</h4><div class="dorsales">${INFORME.goleadores.map(x=>`<span>${x.d!==""&&x.d!=null?`<b>${x.d}</b>`:""}${esc(x.n)}${x.g>1?` (${x.g})`:""}</span>`).join("")}</div>`;
   }

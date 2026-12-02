@@ -249,10 +249,10 @@ const COMPETICIONES = [
             {m:"5-2", n:"Bosco",   a:"Santi"}
           ],
           porteros: [{n:"Ángel", ge:2}, {n:"Santi", ge:0}] },
-        { local: "Son Oliva B",     visitante: "Entreculturas",   fecha: "2026-11-28", hora: "18:00", pista: "Pab. Son Ferragut (goma)", gl: null, gv: null },
-        { local: "Joves d'Inca A",  visitante: "Grupo Osa B",     fecha: "2026-11-28", hora: "18:15", pista: "Pab. Mun. Sa Creu (sintético)", gl: null, gv: null },
-        { local: "Sant Joan A",     visitante: "Ciutat d'Inca A", fecha: "2026-11-28", hora: "16:30", pista: "P.M. Son Juny (goma)", gl: null, gv: null },
-        { local: "Calvià",          visitante: "CD Viva Sports",  fecha: "2026-11-29", hora: "17:00", pista: "P.M. Galatzo (sintético)", gl: null, gv: null }
+        { local: "Son Oliva B",     visitante: "Entreculturas",   fecha: "2026-11-28", hora: "18:00", pista: "Pab. Son Ferragut (goma)", gl: 4, gv: 4 },
+        { local: "Joves d'Inca A",  visitante: "Grupo Osa B",     fecha: "2026-11-28", hora: "18:15", pista: "Pab. Mun. Sa Creu (sintético)", gl: 4, gv: 1 },
+        { local: "Sant Joan A",     visitante: "Ciutat d'Inca A", fecha: "2026-11-28", hora: "16:30", pista: "P.M. Son Juny (goma)", gl: 4, gv: 6 },
+        { local: "Calvià",          visitante: "CD Viva Sports",  fecha: "2026-11-29", hora: "17:00", pista: "P.M. Galatzo (sintético)", gl: 4, gv: 2 }
       ]},
       { j: 6, partidos: [
         { local: "Ciutat d'Inca A", visitante: "Montesión", fecha: "2026-12-05", hora: "13:00", pista: "Pol. La Salle Inca (sintético)", gl: null, gv: null,
@@ -338,21 +338,42 @@ const COMPETICIONES = [
    Resultados y puesto salen solos de COMPETICIONES; goleadores y notas, de las actas de la FFIB. */
 const INFORME = {
   rival: "Ciutat d'Inca A",
-  goleadoresTitulo: "Su máximo goleador",
+  /* Goleadores de su último partido (acta FFIB). min = minutos de los goles */
+  ultimoGoles: [
+    {d:21, n:"Raúl R.", g:2, min:"32' y 37'"},
+    {d:8,  n:"Diego M.", g:1, min:"1'"},
+    {d:12, n:"Joan Marc G.", g:1, min:"18'"},
+    {d:10, n:"Rafel L.", g:1, min:"30'"},
+    {n:"En propia puerta", g:1, min:"24'"}
+  ],
+  /* Goles por tramos de 15 minutos (partidos de 2 x 30), de las actas de la liga */
+  tramos: {
+    etiquetas: ["0-15'", "15-30'", "30-45'", "45-60'"],
+    favor:  [5, 8, 6, 5],
+    contra: [2, 2, 5, 3],
+    nota: "Cuenta de las actas de la FFIB de sus cinco partidos de liga. El 3-0 al Palmanova A no tiene goles en el acta y no entra. El minuto 15 cuenta en el primer tramo, el 30 en el segundo y el 45 en el tercero. Incluye un gol en propia puerta a su favor."
+  },
+  goleadoresTitulo: "Sus goleadores en la liga",
   goleadores: [
-    {d:21, n:"Raúl R.", g:8}
+    {d:21, n:"Raúl R.", g:10},
+    {d:14, n:"Tomás G.", g:6},
+    {d:12, n:"Joan Marc G.", g:3},
+    {d:7,  n:"Xavi F.", g:1},
+    {d:5,  n:"Lucía E.", g:1},
+    {d:8,  n:"Diego M.", g:1},
+    {d:10, n:"Rafel L.", g:1}
   ],
   notas: [
     "Sábado 5 de diciembre a las 13:00 en su pista, el Pol. La Salle Inca (sintético).",
-    "Esta tarde (sábado 28, 16:30) juegan en la pista del Sant Joan A, al que ganamos 2-13.",
-    "Es uno de los dos líderes: ganó sus cuatro primeros partidos, con 21 goles a favor y 8 en contra.",
-    "Ganó 4-11 en Calvià, 3-0 al Palmanova A, 3-4 en la pista del Son Oliva B y 3-1 al Joves d'Inca A, el equipo con el que empatamos 2-2.",
-    "Raúl R. (21) es el máximo goleador de la liga, con 8 goles en esos cuatro partidos; marcó dos al Joves d'Inca A.",
+    "Líder en solitario con pleno: cinco de cinco, 15 puntos, 27 goles a favor y 12 en contra. El Viva Sports va segundo a tres puntos.",
+    "En su último partido ganó 4-6 en la pista del Sant Joan A, al que nosotros ganamos 2-13.",
+    "Raúl R. (21) es el máximo goleador de la liga, con 10 goles; ha marcado en todos los partidos que tienen goles en el acta. Entre él y Tomás G. (14) suman 16 de sus 24 goles.",
+    "Marcan durante todo el partido y encajan más en la segunda mitad: 8 de los 12 goles que han recibido llegaron en la segunda parte.",
     "En la fase de clasificación jugó en el grupo G con el Pont d'Inca A, el Alcúdia B y el Sant Joan B."
   ],
   plantilla: [
-    {d:55, n:"Xavi G."}, {d:5, n:"Lucía E."}, {d:7, n:"Xavi F."}, {d:14, n:"Tomás G."}, {d:21, n:"Raúl R."},
-    {d:1, n:"Juan Carlos E."}, {d:6, n:"Héctor B."}, {d:8, n:"Diego M."}, {d:9, n:"Andrés S."}, {d:10, n:"Rafel L."}
+    {d:1, n:"Juan Carlos E."}, {d:5, n:"Lucía E."}, {d:8, n:"Diego M."}, {d:9, n:"Andrés S."}, {d:21, n:"Raúl R."},
+    {d:6, n:"Héctor B."}, {d:7, n:"Xavi F."}, {d:10, n:"Rafel L."}, {d:12, n:"Joan Marc G."}, {d:14, n:"Tomás G."}, {d:55, n:"Xavi G."}
   ]
 };
 
