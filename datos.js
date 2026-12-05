@@ -255,8 +255,14 @@ const COMPETICIONES = [
         { local: "Calvià",          visitante: "CD Viva Sports",  fecha: "2026-11-29", hora: "17:00", pista: "P.M. Galatzo (sintético)", gl: 4, gv: 2 }
       ]},
       { j: 6, partidos: [
-        { local: "Ciutat d'Inca A", visitante: "Montesión", fecha: "2026-12-05", hora: "13:00", pista: "Pol. La Salle Inca (sintético)", gl: null, gv: null,
-          descanso: "", estado: "", goles: [], porteros: [] }
+        { local: "Ciutat d'Inca A", visitante: "Montesión", fecha: "2026-12-05", hora: "13:00", pista: "Pol. La Salle Inca (sintético)", gl: 3, gv: 2,
+          descanso: "1-0", estado: "", goles: [
+            {m:"1-0", tipo:"rival", encaja:"Ángel", nota:"min. 18"},
+            {m:"2-0", tipo:"rival", encaja:"Ángel", nota:"min. 34"},
+            {m:"2-1", n:"Juanito", a:"", nota:"min. 48"},
+            {m:"2-2", n:"Juanito", a:"", nota:"min. 55"},
+            {m:"3-2", tipo:"rival", encaja:"Santi", nota:"min. 59"}
+          ], porteros: [{n:"Ángel", ge:2}, {n:"Santi", ge:1}] }
       ]},
       { j: 7, partidos: [
         { local: "Montesión", visitante: "Calvià", fecha: "2026-12-13", hora: "", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: null, gv: null,
