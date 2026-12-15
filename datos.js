@@ -270,16 +270,29 @@ const COMPETICIONES = [
         { local: "Sant Joan B",     visitante: "Calvià",          fecha: "2026-12-06", hora: "19:00", pista: "P.M. Son Juny (goma)", gl: 2, gv: 3 }
       ]},
       { j: 7, partidos: [
-        { local: "Palmanova A",     visitante: "Sant Joan B",     fecha: "2026-12-11", hora: "20:15", pista: "Palmanova (pista exterior)", gl: null, gv: null },
-        { local: "Son Oliva B",     visitante: "CD Viva Sports",  fecha: "2026-12-12", hora: "17:30", pista: "Pab. Son Ferragut (goma)", gl: null, gv: null },
-        { local: "Sant Joan A",     visitante: "Entreculturas",   fecha: "2026-12-12", hora: "18:00", pista: "P.M. Son Juny (goma)", gl: null, gv: null },
-        { local: "Ciutat d'Inca A", visitante: "Grupo Osa B",     fecha: "2026-12-13", hora: "13:00", pista: "Pol. La Salle Inca (sintético)", gl: null, gv: null },
-        { local: "Joves d'Inca A",  visitante: "Pont d'Inca B",   fecha: "2026-12-13", hora: "13:30", pista: "Pab. Mun. Sa Creu (sintético)", gl: null, gv: null },
-        { local: "Montesión", visitante: "Calvià", fecha: "2026-12-13", hora: "16:15", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: null, gv: null,
-          descanso: "", estado: "", goles: [], porteros: [] }
+        { local: "Palmanova A",     visitante: "Sant Joan B",     fecha: "2026-12-11", hora: "20:20", pista: "Palmanova (pista exterior)", gl: 4, gv: 2 },
+        { local: "Son Oliva B",     visitante: "CD Viva Sports",  fecha: "2026-12-12", hora: "17:30", pista: "Pab. Son Ferragut (goma)", gl: 2, gv: 7 },
+        { local: "Sant Joan A",     visitante: "Entreculturas",   fecha: "2026-12-12", hora: "18:00", pista: "P.M. Son Juny (goma)", gl: 5, gv: 1 },
+        { local: "Ciutat d'Inca A", visitante: "Grupo Osa B",     fecha: "2026-12-13", hora: "13:00", pista: "Pol. La Salle Inca (sintético)", gl: 15, gv: 2 },
+        { local: "Joves d'Inca A",  visitante: "Pont d'Inca B",   fecha: "2026-12-13", hora: "13:30", pista: "Pab. Mun. Sa Creu (sintético)", gl: 3, gv: 2 },
+        { local: "Montesión", visitante: "Calvià", fecha: "2026-12-13", hora: "16:15", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: 4, gv: 3,
+          descanso: "2-1", estado: "", goles: [
+            {m:"0-1", tipo:"rival", encaja:"Ángel", nota:"min. 1"},
+            {m:"1-1", n:"Nacho", a:"", nota:"min. 27"},
+            {m:"2-1", n:"Toni", a:"", nota:"min. 29"},
+            {m:"3-1", n:"Toni", a:"", nota:"min. 39"},
+            {m:"3-2", tipo:"rival", encaja:"Ángel", nota:"min. 43"},
+            {m:"4-2", n:"Bosco", a:"", nota:"min. 55"},
+            {m:"4-3", tipo:"rival", encaja:"Ángel", nota:"min. 57"}
+          ], porteros: [{n:"Ángel", ge:3}] }
       ]},
       { j: 8, partidos: [
-        { local: "Grupo Osa B", visitante: "Montesión", fecha: "2026-12-20", hora: "", pista: "", gl: null, gv: null,
+        { local: "Calvià",          visitante: "Palmanova A",     fecha: "2026-12-18", hora: "20:20", pista: "Palau Esports Melani Costa (Calvià)", gl: null, gv: null },
+        { local: "Sant Joan B",     visitante: "Son Oliva B",     fecha: "2026-12-19", hora: "10:00", pista: "P.M. Son Juny (goma)", gl: null, gv: null },
+        { local: "CD Viva Sports",  visitante: "Joves d'Inca A",  fecha: "2026-12-19", hora: "10:40", pista: "P.M. Secar de la Real (parquet)", gl: null, gv: null },
+        { local: "Pont d'Inca B",   visitante: "Sant Joan A",     fecha: "2026-12-19", hora: "13:30", pista: "P.M. La Salle Pont d'Inca (goma)", gl: null, gv: null },
+        { local: "Entreculturas",   visitante: "Ciutat d'Inca A", fecha: "2026-12-19", hora: "16:00", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: null, gv: null },
+        { local: "Grupo Osa B", visitante: "Montesión", fecha: "2026-12-19", hora: "17:30", pista: "P.M. S'Arenal (sintético)", gl: null, gv: null,
           descanso: "", estado: "", goles: [], porteros: [] }
       ]},
       { j: 9, partidos: [
@@ -353,42 +366,48 @@ const COMPETICIONES = [
 /* Informe del próximo rival. Con rival:"" el bloque no se muestra.
    Resultados y puesto salen solos de COMPETICIONES; goleadores y notas, de las actas de la FFIB. */
 const INFORME = {
-  rival: "Calvià",
+  rival: "Grupo Osa B",
   /* Goleadores de su último partido (acta FFIB). min = minutos de los goles */
   ultimoGoles: [
-    {d:18, n:"Iker C.", g:2, min:"15' y 19'"},
-    {d:8,  n:"Pau M.",  g:1, min:"44'"}
+    {d:8, n:"Iago M.",   g:1, min:"2'"},
+    {d:7, n:"Arturo L.", g:1, min:"14'"}
   ],
   /* Goles por tramos de 15 minutos (partidos de 2 x 30), de las actas de la liga */
   tramos: {
     etiquetas: ["0-15'", "15-30'", "30-45'", "45-60'"],
-    favor:  [5, 6, 10, 2],
-    contra: [4, 10, 6, 7],
-    nota: "Cuenta de las actas de la FFIB de sus seis partidos de liga; los 23 goles a favor y los 27 en contra cuadran con los resultados oficiales. El minuto 15 cuenta en el primer tramo, el 30 en el segundo y el 45 en el tercero."
+    favor:  [5, 4, 8, 7],
+    contra: [4, 12, 17, 11],
+    nota: "Cuenta de las actas de la FFIB de sus siete partidos de liga; los 24 goles a favor y los 44 en contra cuadran con los resultados oficiales. El minuto 15 cuenta en el primer tramo, el 30 en el segundo y el 45 en el tercero."
   },
   goleadoresTitulo: "Sus goleadores en la liga",
   goleadores: [
-    {d:18, n:"Iker C.",   g:7},
-    {d:8,  n:"Pau M.",    g:5},
-    {d:10, n:"Ian C.",    g:5},
-    {d:19, n:"Chesco G.", g:3},
-    {d:20, n:"Daniel M.", g:2},
-    {d:74, n:"Pau S.",    g:1}
+    {d:7,  n:"Clàudia T.",   g:6},
+    {d:10, n:"Alejandro D.", g:6},
+    {d:8,  n:"Daniela O.",   g:4},
+    {d:22, n:"Neizan R.",    g:2},
+    {d:14, n:"Fernando B.",  g:1},
+    {d:23, n:"Pedro M.",     g:1},
+    {d:12, n:"Carlos A.",    g:1},
+    {d:6,  n:"Adrián A.",    g:1},
+    {d:8,  n:"Iago M.",      g:1},
+    {d:7,  n:"Arturo L.",    g:1}
   ],
   notas: [
-    "Domingo 13 de diciembre a las 16:15 en casa, en San Pedro Claver (goma).",
-    "Van 5.º con 10 puntos, dos más que nosotros (8.º con 8). Si les ganamos, los pasamos.",
-    "Llegan con dos victorias seguidas: 4-2 al CD Viva Sports, el mismo que nos ganó 2-4, y 2-3 en la pista del Sant Joan B, con dos goles de Iker C. (18) en el primer cuarto de hora.",
-    "Sus resultados en liga: 4-11 con el Ciutat d'Inca A, 5-7 en la pista del Grupo Osa B, 4-4 con el Entreculturas, 3-1 en la pista del Pont d'Inca B, 4-2 al Viva Sports y 2-3 en la del Sant Joan B.",
-    "Marcan bastante pero encajan más: 23 a favor y 27 en contra en seis partidos. Nosotros llevamos 26 a favor y 15 en contra.",
-    "Su mejor momento es el final de la primera parte y el arranque de la segunda (minutos 30-45: 10 de sus 23 goles). En el último cuarto de hora apenas marcan (2) y encajan mucho (7).",
-    "Iker C. (18) es su máximo goleador, con 7. Detrás, Pau M. (8) e Ian C. (10), con 5 cada uno."
+    "Sábado 19 de diciembre a las 17:30, fuera, en el P.M. S'Arenal (sintético). Ojo: la FFIB lo ha pasado del domingo 20 al sábado.",
+    "Van 11.º con 3 puntos (una victoria y seis derrotas). Nosotros, 6.º con 11 tras ganar al Calvià.",
+    "Llegan de encajar un 15-2 en la pista del Ciutat d'Inca A, y antes perdieron 5-3 con el Sant Joan A y 4-1 con el Joves d'Inca A.",
+    "Sus resultados en liga: 2-5 en la pista del Sant Joan B (su única victoria), 5-7 con el Calvià, 7-6 en la del Palmanova A, 2-4 con el Son Oliva B, 4-1 en la del Joves d'Inca A, 5-3 en la del Sant Joan A y 15-2 en la del Ciutat d'Inca A.",
+    "Marcan algo pero encajan muchísimo: 24 a favor y 44 en contra en siete partidos, la peor defensa de la liga. Nosotros llevamos 30 a favor y 18 en contra.",
+    "Mejoran al final: 15 de sus 24 goles llegan a partir del minuto 30. Pero también es cuando más encajan (28 de 44).",
+    "Clàudia T. (7) y Alejandro D. (10) llevan 6 goles cada uno; Alejandro metió cuatro en la pista del Palmanova A. Los dorsales cambian de un partido a otro: los de aquí son los del último en que marcaron.",
+    "En Inca solo fueron seis jugadores: los cinco titulares y un suplente."
   ],
   plantilla: [
-    {d:1, n:"Daniel N."}, {d:3, n:"Bartek G."}, {d:8, n:"Pau M."}, {d:18, n:"Iker C."}, {d:19, n:"Chesco G."},
-    {d:2, n:"Mateo M."}, {d:9, n:"Julio R."}, {d:11, n:"Evolet S."}, {d:12, n:"Lucas P."}, {d:20, n:"Daniel M."}, {d:74, n:"Pau S."}
+    {d:1, n:"Jaume R."}, {d:7, n:"Arturo L."}, {d:8, n:"Iago M."}, {d:10, n:"Alejandro D."}, {d:17, n:"Diego Á."},
+    {d:5, n:"Pablo B."}
   ]
 };
+
 
 
 /* Galería */
