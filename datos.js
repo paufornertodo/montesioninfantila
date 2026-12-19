@@ -304,7 +304,7 @@ const COMPETICIONES = [
             {m:"5-2", tipo:"rival", encaja:"Ángel"},
             {m:"6-2", n:"Méndez", a:"Tomás"}
           ],
-          porteros: [{n:"Ángel", ge:2}] }
+          porteros: [{n:"Ángel", ge:2}, {n:"Santi", ge:0}] }
       ]},
       { j: 9, partidos: [
         { local: "Montesión", visitante: "Palmanova A", fecha: "2027-01-10", hora: "11:30", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: null, gv: null,
