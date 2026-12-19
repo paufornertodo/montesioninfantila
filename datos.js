@@ -292,8 +292,19 @@ const COMPETICIONES = [
         { local: "CD Viva Sports",  visitante: "Joves d'Inca A",  fecha: "2026-12-19", hora: "10:40", pista: "P.M. Secar de la Real (parquet)", gl: null, gv: null },
         { local: "Pont d'Inca B",   visitante: "Sant Joan A",     fecha: "2026-12-19", hora: "13:30", pista: "P.M. La Salle Pont d'Inca (goma)", gl: null, gv: null },
         { local: "Entreculturas",   visitante: "Ciutat d'Inca A", fecha: "2026-12-19", hora: "16:00", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: null, gv: null },
-        { local: "Montesión", visitante: "Grupo Osa B", fecha: "2026-12-19", hora: "19:00", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: null, gv: null, nota: "Cambiado por la FFIB: en casa a las 19:00",
-          descanso: "", estado: "", goles: [], porteros: [] }
+        { local: "Montesión", visitante: "Grupo Osa B", fecha: "2026-12-19", hora: "19:00", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: 6, gv: 2, nota: "Cambiado por la FFIB: en casa a las 19:00",
+          descanso: "", estado: "",
+          goles: [
+            {m:"1-0", n:"Pablo",  a:""},
+            {m:"1-1", tipo:"rival", encaja:"Ángel"},
+            {m:"2-1", n:"Méndez", a:"Toni"},
+            {m:"3-1", n:"Jaime",  a:""},
+            {m:"4-1", n:"Méndez", a:""},
+            {m:"5-1", n:"Toni",   a:"Méndez"},
+            {m:"5-2", tipo:"rival", encaja:"Ángel"},
+            {m:"6-2", n:"Méndez", a:"Tomás"}
+          ],
+          porteros: [{n:"Ángel", ge:2}] }
       ]},
       { j: 9, partidos: [
         { local: "Montesión", visitante: "Palmanova A", fecha: "2027-01-10", hora: "11:30", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: null, gv: null,
