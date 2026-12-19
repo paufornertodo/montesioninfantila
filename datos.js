@@ -287,11 +287,11 @@ const COMPETICIONES = [
           ], porteros: [{n:"Ángel", ge:3}] }
       ]},
       { j: 8, partidos: [
-        { local: "Calvià",          visitante: "Palmanova A",     fecha: "2026-12-18", hora: "20:20", pista: "Palau Esports Melani Costa (Calvià)", gl: null, gv: null },
-        { local: "Sant Joan B",     visitante: "Son Oliva B",     fecha: "2026-12-19", hora: "10:00", pista: "P.M. Son Juny (goma)", gl: null, gv: null },
-        { local: "CD Viva Sports",  visitante: "Joves d'Inca A",  fecha: "2026-12-19", hora: "10:40", pista: "P.M. Secar de la Real (parquet)", gl: null, gv: null },
-        { local: "Pont d'Inca B",   visitante: "Sant Joan A",     fecha: "2026-12-19", hora: "13:30", pista: "P.M. La Salle Pont d'Inca (goma)", gl: null, gv: null },
-        { local: "Entreculturas",   visitante: "Ciutat d'Inca A", fecha: "2026-12-19", hora: "16:00", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: null, gv: null },
+        { local: "Calvià",          visitante: "Palmanova A",     fecha: "2026-12-18", hora: "20:20", pista: "Palau Esports Melani Costa (Calvià)", gl: 6, gv: 2 },
+        { local: "Sant Joan B",     visitante: "Son Oliva B",     fecha: "2026-12-19", hora: "10:00", pista: "P.M. Son Juny (goma)", gl: 3, gv: 3 },
+        { local: "CD Viva Sports",  visitante: "Joves d'Inca A",  fecha: "2026-12-19", hora: "10:40", pista: "P.M. Secar de la Real (parquet)", gl: 4, gv: 1 },
+        { local: "Pont d'Inca B",   visitante: "Sant Joan A",     fecha: "2026-12-19", hora: "13:30", pista: "P.M. La Salle Pont d'Inca (goma)", gl: 8, gv: 5 },
+        { local: "Entreculturas",   visitante: "Ciutat d'Inca A", fecha: "2026-12-19", hora: "16:00", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: 6, gv: 7 },
         { local: "Montesión", visitante: "Grupo Osa B", fecha: "2026-12-19", hora: "19:00", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: 6, gv: 2, nota: "Cambiado por la FFIB: en casa a las 19:00",
           descanso: "", estado: "",
           goles: [
@@ -307,6 +307,11 @@ const COMPETICIONES = [
           porteros: [{n:"Ángel", ge:2}, {n:"Santi", ge:0}] }
       ]},
       { j: 9, partidos: [
+        { local: "Grupo Osa B",     visitante: "Entreculturas",   fecha: "2027-01-09", hora: "16:00", pista: "P.M. S'Arenal (sintético)", gl: null, gv: null },
+        { local: "Ciutat d'Inca A", visitante: "Pont d'Inca B",   fecha: "2027-01-10", hora: "", pista: "Pol. La Salle Inca (sintético)", gl: null, gv: null },
+        { local: "Sant Joan A",     visitante: "CD Viva Sports",  fecha: "2027-01-10", hora: "", pista: "P.M. Son Juny (goma)", gl: null, gv: null },
+        { local: "Joves d'Inca A",  visitante: "Sant Joan B",     fecha: "2027-01-10", hora: "", pista: "Pab. Mun. Sa Creu (sintético)", gl: null, gv: null },
+        { local: "Son Oliva B",     visitante: "Calvià",          fecha: "2027-01-10", hora: "", pista: "Pab. Son Ferragut (goma)", gl: null, gv: null },
         { local: "Montesión", visitante: "Palmanova A", fecha: "2027-01-10", hora: "11:30", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: null, gv: null,
           descanso: "", estado: "", goles: [], porteros: [] }
       ]},
@@ -377,45 +382,35 @@ const COMPETICIONES = [
 /* Informe del próximo rival. Con rival:"" el bloque no se muestra.
    Resultados y puesto salen solos de COMPETICIONES; goleadores y notas, de las actas de la FFIB. */
 const INFORME = {
-  rival: "Grupo Osa B",
+  rival: "Palmanova A",
   /* Goleadores de su último partido (acta FFIB). min = minutos de los goles */
   ultimoGoles: [
-    {d:8, n:"Iago M.",   g:1, min:"2'"},
-    {d:7, n:"Arturo L.", g:1, min:"14'"}
+    {d:10, n:"Jaume F.", g:2, min:"1' y 57'"}
   ],
   /* Goles por tramos de 15 minutos (partidos de 2 x 30), de las actas de la liga */
   tramos: {
     etiquetas: ["0-15'", "15-30'", "30-45'", "45-60'"],
-    favor:  [5, 4, 8, 7],
-    contra: [4, 12, 17, 11],
-    nota: "Cuenta de las actas de la FFIB de sus siete partidos de liga; los 24 goles a favor y los 44 en contra cuadran con los resultados oficiales. El minuto 15 cuenta en el primer tramo, el 30 en el segundo y el 45 en el tercero."
+    favor:  [7, 2, 9, 9],
+    contra: [7, 9, 11, 14],
+    nota: "Cuenta de las actas de la FFIB de sus ocho partidos de liga. El 3-0 en la pista del Ciutat d'Inca A no tiene goles en el acta y sus 3 goles en contra no entran. El minuto 15 cuenta en el primer tramo, el 30 en el segundo y el 45 en el tercero."
   },
   goleadoresTitulo: "Sus goleadores en la liga",
   goleadores: [
-    {d:7,  n:"Clàudia T.",   g:6},
-    {d:10, n:"Alejandro D.", g:6},
-    {d:8,  n:"Daniela O.",   g:4},
-    {d:22, n:"Neizan R.",    g:2},
-    {d:14, n:"Fernando B.",  g:1},
-    {d:23, n:"Pedro M.",     g:1},
-    {d:12, n:"Carlos A.",    g:1},
-    {d:6,  n:"Adrián A.",    g:1},
-    {d:8,  n:"Iago M.",      g:1},
-    {d:7,  n:"Arturo L.",    g:1}
+    {d:12, n:"Jack D.",  g:13},
+    {d:10, n:"Jaume F.", g:13},
+    {d:16, n:"Pablo C.", g:1}
   ],
   notas: [
-    "Sábado 19 de diciembre a las 19:00, en casa, en el Pab. San Pedro Claver (Montesión). Ojo: la FFIB ha vuelto a cambiarlo; ya no es a las 17:30 en S'Arenal.",
-    "Van 11.º con 3 puntos (una victoria y seis derrotas). Nosotros, 6.º con 11 tras ganar al Calvià.",
-    "Llegan de encajar un 15-2 en la pista del Ciutat d'Inca A, y antes perdieron 5-3 con el Sant Joan A y 4-1 con el Joves d'Inca A.",
-    "Sus resultados en liga: 2-5 en la pista del Sant Joan B (su única victoria), 5-7 con el Calvià, 7-6 en la del Palmanova A, 2-4 con el Son Oliva B, 4-1 en la del Joves d'Inca A, 5-3 en la del Sant Joan A y 15-2 en la del Ciutat d'Inca A.",
-    "Marcan algo pero encajan muchísimo: 24 a favor y 44 en contra en siete partidos, la peor defensa de la liga. Nosotros llevamos 30 a favor y 18 en contra.",
-    "Mejoran al final: 15 de sus 24 goles llegan a partir del minuto 30. Pero también es cuando más encajan (28 de 44).",
-    "Clàudia T. (7) y Alejandro D. (10) llevan 6 goles cada uno; Alejandro metió cuatro en la pista del Palmanova A. Los dorsales cambian de un partido a otro: los de aquí son los del último en que marcaron.",
-    "En Inca solo fueron seis jugadores: los cinco titulares y un suplente."
+    "Domingo 10 de enero a las 11:30 en casa, en San Pedro Claver (goma).",
+    "Van 10.º con 3 puntos. Han ganado dos partidos, 7-6 al Grupo Osa B y 4-2 al Sant Joan B, pero la FFIB les quitó 3 puntos por el partido de la J1 que se suspendió.",
+    "Llegan de perder 6-2 en la pista del Calvià, al que nosotros ganamos 4-3. Sus dos goles fueron de Jaume F. (10), en el minuto 1 y en el 57.",
+    "Todo pasa por dos jugadores: Jack D. (12) y Jaume F. (10) llevan 13 goles cada uno, 26 de los 27 del equipo. Si se les cierra a ellos, apenas les queda gol.",
+    "Encajan mucho y se vienen abajo al final: 44 goles en contra en ocho partidos, y 14 de los 41 que constan en las actas llegaron en el último cuarto de hora.",
+    "Sus resultados en liga: 4-6 con el Sant Joan A, 3-0 en la pista del Ciutat d'Inca A, 7-6 al Grupo Osa B, 6-5 en la del Entreculturas, 5-8 con el Pont d'Inca B, 7-0 en la del Viva Sports, 4-2 al Sant Joan B y 6-2 en la del Calvià."
   ],
   plantilla: [
-    {d:1, n:"Jaume R."}, {d:7, n:"Arturo L."}, {d:8, n:"Iago M."}, {d:10, n:"Alejandro D."}, {d:17, n:"Diego Á."},
-    {d:5, n:"Pablo B."}
+    {d:1, n:"Leandro R."}, {d:7, n:"Dylan N."}, {d:10, n:"Jaume F."}, {d:12, n:"Jack D."}, {d:22, n:"Grey H."},
+    {d:2, n:"Adonay G."}, {d:3, n:"Alfie L."}, {d:9, n:"Cristian P."}, {d:16, n:"Pablo C."}, {d:17, n:"Daniel P."}
   ]
 };
 
