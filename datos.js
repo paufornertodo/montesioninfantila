@@ -292,11 +292,11 @@ const COMPETICIONES = [
         { local: "CD Viva Sports",  visitante: "Joves d'Inca A",  fecha: "2026-12-19", hora: "10:40", pista: "P.M. Secar de la Real (parquet)", gl: null, gv: null },
         { local: "Pont d'Inca B",   visitante: "Sant Joan A",     fecha: "2026-12-19", hora: "13:30", pista: "P.M. La Salle Pont d'Inca (goma)", gl: null, gv: null },
         { local: "Entreculturas",   visitante: "Ciutat d'Inca A", fecha: "2026-12-19", hora: "16:00", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: null, gv: null },
-        { local: "Grupo Osa B", visitante: "Montesión", fecha: "2026-12-19", hora: "17:30", pista: "P.M. S'Arenal (sintético)", gl: null, gv: null,
+        { local: "Montesión", visitante: "Grupo Osa B", fecha: "2026-12-19", hora: "19:00", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: null, gv: null, nota: "Cambiado por la FFIB: en casa a las 19:00",
           descanso: "", estado: "", goles: [], porteros: [] }
       ]},
       { j: 9, partidos: [
-        { local: "Montesión", visitante: "Palmanova A", fecha: "2027-01-10", hora: "", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: null, gv: null,
+        { local: "Montesión", visitante: "Palmanova A", fecha: "2027-01-10", hora: "11:30", pista: "Pab. S. Pedro Claver (Montesión) (goma)", gl: null, gv: null,
           descanso: "", estado: "", goles: [], porteros: [] }
       ]},
       { j: 10, partidos: [
@@ -304,11 +304,11 @@ const COMPETICIONES = [
           descanso: "", estado: "", goles: [], porteros: [] }
       ]},
       { j: 11, partidos: [
-        { local: "Son Oliva B", visitante: "Montesión", fecha: "2027-01-24", hora: "", pista: "", gl: null, gv: null,
+        { local: "Son Oliva B", visitante: "Montesión", fecha: "2027-01-24", hora: "", pista: "Pab. Son Ferragut (goma)", gl: null, gv: null,
           descanso: "", estado: "", goles: [], porteros: [] }
       ]},
       { j: 12, partidos: [
-        { local: "Pont d'Inca B", visitante: "Montesión", fecha: "2027-02-06", hora: "12:40", pista: "", gl: null, gv: null,
+        { local: "Pont d'Inca B", visitante: "Montesión", fecha: "2027-02-06", hora: "12:40", pista: "P.M. La Salle Pont d'Inca (goma)", gl: null, gv: null,
           descanso: "", estado: "", goles: [], porteros: [] }
       ]},
       { j: 13, partidos: [
@@ -393,7 +393,7 @@ const INFORME = {
     {d:7,  n:"Arturo L.",    g:1}
   ],
   notas: [
-    "Sábado 19 de diciembre a las 17:30, fuera, en el P.M. S'Arenal (sintético). Ojo: la FFIB lo ha pasado del domingo 20 al sábado.",
+    "Sábado 19 de diciembre a las 19:00, en casa, en el Pab. San Pedro Claver (Montesión). Ojo: la FFIB ha vuelto a cambiarlo; ya no es a las 17:30 en S'Arenal.",
     "Van 11.º con 3 puntos (una victoria y seis derrotas). Nosotros, 6.º con 11 tras ganar al Calvià.",
     "Llegan de encajar un 15-2 en la pista del Ciutat d'Inca A, y antes perdieron 5-3 con el Sant Joan A y 4-1 con el Joves d'Inca A.",
     "Sus resultados en liga: 2-5 en la pista del Sant Joan B (su única victoria), 5-7 con el Calvià, 7-6 en la del Palmanova A, 2-4 con el Son Oliva B, 4-1 en la del Joves d'Inca A, 5-3 en la del Sant Joan A y 15-2 en la del Ciutat d'Inca A.",
